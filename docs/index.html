@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZenOS — лёгкая система на ядре Linux</title>
+<meta name="description" content="ZenOS: Alpine Linux, glibc и рабочий стол Openbox. Запускается с флешки, занимает около 170 МБ памяти.">
+<meta name="theme-color" content="#0b131b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZenOS">
+<meta property="og:description" content="Лёгкая система на ядре Linux: Alpine, glibc и рабочий стол Openbox.">
+<meta property="og:image" content="https://ehekufa.github.io/ZenOS-linux/img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/tenor-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <img class="enso" src="img/enso.svg" width="1000" height="1000" alt="">
+    <h1>ZenOS</h1>
+    <div class="hero-text">
+      <p>Лёгкая система на&nbsp;ядре Linux: Alpine, glibc и&nbsp;рабочий стол Openbox. Запускается с&nbsp;флешки.</p>
+      <p class="actions">
+        <a class="button" href="#start">Скачать ISO</a>
+        <a href="https://github.com/ehekufa/ZenOS-linux">Исходный код</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="desktop" class="wrap">
+  <div class="intro">
+    <h2>Рабочий стол занимает 170&nbsp;МБ памяти</h2>
+    <p>Примерно столько система берёт после загрузки, пока не&nbsp;открыты программы. Для запуска хватит 1&nbsp;ГБ, для браузера лучше 2&nbsp;ГБ и&nbsp;больше.</p>
+  </div>
+  <img class="shot" src="img/desktop.webp" srcset="img/desktop-800.webp 800w, img/desktop.webp 1280w" sizes="(min-width: 1376px) 1280px, 94vw" width="1280" height="800" alt="Рабочий стол ZenOS: открыты меню приложений и файловый менеджер, внизу панель с часами">
+  <dl class="parts">
+    <div><dt>Openbox</dt><dd>окна и&nbsp;горячие клавиши</dd></div>
+    <div><dt>tint2</dt><dd>панель внизу экрана</dd></div>
+    <div><dt>jgmenu</dt><dd>меню приложений</dd></div>
+    <div><dt>PCManFM</dt><dd>файлы, обои и&nbsp;значки</dd></div>
+    <div><dt>NetworkManager</dt><dd>Wi-Fi и&nbsp;проводная сеть</dd></div>
+    <div><dt>PipeWire</dt><dd>звук</dd></div>
+  </dl>
+  <div class="firefox">
+    <img class="shot" src="img/firefox.webp" srcset="img/firefox-800.webp 800w, img/firefox.webp 1280w" sizes="(min-width: 900px) 700px, 94vw" width="1280" height="800" loading="lazy" alt="Firefox в ZenOS с интерфейсом на русском языке">
+    <div>
+      <h3>Программы уже на&nbsp;месте</h3>
+      <p>Firefox&nbsp;ESR на&nbsp;русском, терминал, текстовый редактор Mousepad и&nbsp;монитор процессов htop.</p>
+      <p>Остальное ставится из&nbsp;репозиториев Alpine:</p>
+      <pre><code>doas apk add nano</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="glibc" class="wrap">
+  <div class="intro">
+    <h2>musl и&nbsp;glibc в&nbsp;одной системе</h2>
+    <p>Alpine построен на&nbsp;библиотеке musl, поэтому программы для обычных дистрибутивов на&nbsp;нём чаще всего не&nbsp;запускаются. В&nbsp;ZenOS рядом стоит настоящая glibc&nbsp;2.44, собранная из&nbsp;исходников. Каждая программа сама находит свою библиотеку.</p>
+  </div>
+  <div class="libc">
+    <div class="lane">
+      <h3>Программы Alpine</h3>
+      <p>Всё, что ставится через apk</p>
+      <code>/lib/ld-musl-x86_64.so.1</code>
+      <strong>musl</strong>
+    </div>
+    <div class="lane">
+      <h3>Программы для других дистрибутивов</h3>
+      <p>Например, официальная сборка Node.js</p>
+      <code>/lib64/ld-linux-x86-64.so.2</code>
+      <strong>glibc 2.44</strong>
+    </div>
+    <p class="kernel">Ядро Linux</p>
+  </div>
+  <div class="check">
+    <p>Проверить glibc можно одной командой. Если чужой программе нужны другие библиотеки под glibc, положите их&nbsp;рядом с&nbsp;ней: версии из&nbsp;Alpine не&nbsp;подойдут.</p>
+    <pre><code><b>$ zenos-glibc-check</b>
+glibc 2.44
+  C++ exceptions               ok
+  threads                      ok
+  dlopen                       ok
+  ru_RU.UTF-8 locale           ok
+  iconv                        ok
+  NSS (/etc/passwd)            ok</code></pre>
+  </div>
+</section>
+
+<section id="start" class="paper">
+  <div class="wrap">
+    <h2>Скачать и&nbsp;запустить</h2>
+    <ol class="steps">
+      <li>
+        <h3>Скачайте образ</h3>
+        <div>
+          <p>Откройте верхнюю сборку в&nbsp;списке и&nbsp;возьмите архив <code>zenos-iso</code> внизу страницы. Он&nbsp;весит около 950&nbsp;МБ. Нужно войти в&nbsp;GitHub.</p>
+          <p><a class="button" href="https://github.com/ehekufa/ZenOS-linux/actions/workflows/build-iso.yml?query=branch%3Amain+is%3Asuccess">Открыть сборки на&nbsp;GitHub</a></p>
+        </div>
+      </li>
+      <li>
+        <h3>Запишите на&nbsp;флешку</h3>
+        <div>
+          <p>Распакуйте архив. <strong>Все данные на&nbsp;флешке будут стёрты.</strong> В&nbsp;Windows подойдёт Rufus в&nbsp;режиме&nbsp;DD, в&nbsp;Linux замените <code>sdX</code> на&nbsp;имя флешки:</p>
+          <pre><code>sudo dd if=zenos-0.1.0-x86_64.iso of=/dev/sdX \
+  bs=4M conv=fsync status=progress</code></pre>
+        </div>
+      </li>
+      <li>
+        <h3>Загрузитесь с&nbsp;неё</h3>
+        <div>
+          <p>Отключите Secure&nbsp;Boot в&nbsp;настройках&nbsp;UEFI. Подойдёт компьютер и&nbsp;с&nbsp;UEFI, и&nbsp;с&nbsp;обычным BIOS. Вход выполнится сам, пользователь и&nbsp;пароль&nbsp;— <code>zen</code>.</p>
+          <p>Если экран остаётся чёрным, выберите в&nbsp;меню загрузки <code>safe graphics</code>.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="qemu">
+      <h3>Без флешки, в&nbsp;QEMU</h3>
+      <pre><code>qemu-system-x86_64 -enable-kvm -m 2048 -cdrom zenos-0.1.0-x86_64.iso</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="keys" class="wrap">
+  <h2>Клавиши</h2>
+  <dl class="keys">
+    <div><dt><kbd>Super</kbd> <kbd>Пробел</kbd></dt><dd>меню приложений</dd></div>
+    <div><dt><kbd>Super</kbd> <kbd>Enter</kbd></dt><dd>терминал</dd></div>
+    <div><dt><kbd>Super</kbd> <kbd>E</kbd></dt><dd>файлы</dd></div>
+    <div><dt><kbd>Alt</kbd> <kbd>Shift</kbd></dt><dd>сменить раскладку</dd></div>
+    <div><dt><kbd>Super</kbd> <kbd class="arrow">←</kbd> <kbd class="arrow">→</kbd></dt><dd>окно на&nbsp;половину экрана</dd></div>
+    <div><dt><kbd>Super</kbd> <kbd class="arrow">↑</kbd> <kbd class="arrow">↓</kbd></dt><dd>развернуть или свернуть окно</dd></div>
+    <div><dt><kbd>Super</kbd> <kbd>D</kbd></dt><dd>показать рабочий стол</dd></div>
+    <div><dt><kbd>Print</kbd></dt><dd>снимок экрана в&nbsp;домашнюю папку</dd></div>
+  </dl>
+  <p class="note">Super&nbsp;— клавиша с&nbsp;логотипом Windows. Меню открывается и&nbsp;правой кнопкой мыши на&nbsp;рабочем столе.</p>
+</section>
+
+<section id="limits" class="wrap split">
+  <h2>Чего пока нет</h2>
+  <ul>
+    <li><strong>Установки на&nbsp;диск.</strong> Система работает с&nbsp;флешки, а&nbsp;файлы и&nbsp;настройки пропадают после выключения.</li>
+    <li><strong>Bluetooth и&nbsp;Secure&nbsp;Boot.</strong> Перед запуском Secure&nbsp;Boot нужно отключить в&nbsp;настройках&nbsp;UEFI.</li>
+    <li><strong>Версии для ARM и&nbsp;32-битных процессоров.</strong> Образ собирается только для x86_64.</li>
+    <li><strong>Проверки на&nbsp;настоящих компьютерах.</strong> Каждая сборка загружается только в&nbsp;виртуальной машине, поэтому на&nbsp;вашем железе что-то может не&nbsp;заработать.</li>
+  </ul>
+</section>
+
+<section id="build" class="wrap split">
+  <h2>Собрать самому</h2>
+  <div>
+    <p>Нужен только Docker. Готовый ISO появится в&nbsp;папке <code>out</code>.</p>
+    <pre><code>git clone https://github.com/ehekufa/ZenOS-linux
+cd ZenOS-linux
+./build.sh</code></pre>
+    <p>Язык, часовой пояс и&nbsp;раскладки задаются в&nbsp;<a href="https://github.com/ehekufa/ZenOS-linux/blob/main/build.conf">build.conf</a>, список программ&nbsp;— в&nbsp;<a href="https://github.com/ehekufa/ZenOS-linux/blob/main/packages.txt">packages.txt</a>. Можно сделать форк: GitHub&nbsp;Actions соберёт ISO и&nbsp;проверит, что он&nbsp;загружается.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>ZenOS&nbsp;0.1.0 на&nbsp;базе Alpine&nbsp;Linux&nbsp;3.25. Код под лицензией <a href="https://github.com/ehekufa/ZenOS-linux/blob/main/LICENSE">MPL&nbsp;2.0</a>, у&nbsp;пакетов свои лицензии.</p>
+  <p><a href="https://github.com/ehekufa/ZenOS-linux/issues">Сообщить об&nbsp;ошибке</a></p>
+</footer>
+
+<nav class="panel" aria-label="Разделы">
+  <a class="brand" href="#top"><img src="img/logo.svg" width="20" height="20" alt="">ZenOS</a>
+  <a class="task" href="#desktop">Рабочий стол</a>
+  <a class="task" href="#glibc">glibc</a>
+  <a class="task" href="#keys">Клавиши</a>
+  <a class="task" href="#limits">Чего пока нет</a>
+  <a class="task" href="#build">Сборка</a>
+  <a class="get" href="#start">Скачать</a>
+</nav>
+</body>
+</html>

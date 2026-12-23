@@ -1,0 +1,252 @@
+/* Цвета взяты из темы окон: rootfs/usr/share/themes/ZenOS/openbox-3/themerc */
+:root {
+  --ink: #0b131b;
+  --panel: #151c23;
+  --raised: #1b242d;
+  --active: #2c3947;
+  --line: #3a4754;
+  --muted: #93a0ac;
+  --text: #cfd6dd;
+  --cream: #e8dfc8;
+  --amber: #d9a441;
+
+  --display: "Tenor Sans", "Noto Sans", sans-serif;
+  --body: "Golos Text", "Noto Sans", system-ui, sans-serif;
+  --mono: "PT Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+
+  --panel-h: calc(52px + env(safe-area-inset-bottom));
+  --gutter: clamp(20px, 4vw, 48px);
+  --gap: clamp(88px, 11vw, 148px);
+}
+
+@font-face { font-family: "Tenor Sans"; src: url(fonts/tenor-sans-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url(fonts/tenor-sans-cyrillic.woff2) format("woff2"); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "Golos Text"; src: url(fonts/golos-text-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Golos Text"; src: url(fonts/golos-text-cyrillic.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "PT Mono"; src: url(fonts/pt-mono-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "PT Mono"; src: url(fonts/pt-mono-cyrillic.woff2) format("woff2"); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+
+*, ::before, ::after { box-sizing: border-box; }
+h1, h2, h3, p, dl, dd, ol, ul, pre { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block: 48px var(--panel-h);
+  color-scheme: dark;
+  background: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-bottom: var(--panel-h);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+}
+
+.wrap { max-width: calc(1280px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+main > section { padding-block: calc(var(--gap) / 2); }
+
+h1, h2 { color: var(--cream); font-family: var(--display); font-weight: 400; }
+h2 { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.5rem); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+h3 { color: var(--cream); font-size: 1.1875rem; font-weight: 500; line-height: 1.35; }
+strong { color: var(--cream); font-weight: 500; }
+
+a { color: var(--cream); text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+a:hover { text-decoration-color: var(--amber); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+
+code, pre, kbd { font-family: var(--mono); }
+code { font-size: .94em; }
+/* Команду можно выделить целиком одним нажатием. */
+pre {
+  padding: 16px 20px;
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.6;
+  user-select: all;
+}
+pre code { font-size: inherit; }
+pre b { color: var(--cream); font-weight: 400; }
+
+.button {
+  display: inline-block;
+  padding: 13px 24px;
+  background: var(--cream);
+  border-radius: 4px;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color .15s;
+}
+.button:hover { background: #fff8e4; }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 3; padding: 10px 16px; background: var(--cream); color: var(--ink); }
+.skip:focus { top: 12px; }
+
+/* Первый экран: обои ZenOS */
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--panel-h));
+  padding: 32px var(--gutter);
+  overflow: hidden;
+  background: var(--ink) url(img/ink.webp) center / cover;
+}
+.hero-in {
+  --ring: min(78svh, 56vw, 840px);
+  position: relative;
+  display: grid;
+  align-content: start;
+  width: 100%;
+  max-width: 1280px;
+  min-height: var(--ring);
+  margin-inline: auto;
+  padding: calc(var(--ring) * .22) 0 0 calc(var(--ring) * .33);
+}
+.enso { position: absolute; left: 0; top: 0; width: var(--ring); max-width: none; }
+.hero h1 {
+  position: relative;
+  color: #fffaf0;
+  font-size: calc(var(--ring) * .36);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.hero-text { position: relative; justify-self: start; max-width: 400px; margin-left: calc(var(--ring) * .72); font-size: 1.1875rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; font-size: 1.0625rem; }
+
+/* Кольцо рисуется одним мазком: от нижнего края по часовой стрелке. */
+@property --stroke { syntax: "<angle>"; inherits: false; initial-value: 372deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .enso {
+    mask-image: conic-gradient(from 160deg at 49.5% 50%, #000 calc(var(--stroke) - 12deg), transparent var(--stroke));
+    animation: stroke 1.9s cubic-bezier(.45, .05, .25, 1) .15s backwards;
+  }
+  @keyframes stroke { from { --stroke: 0deg; } }
+}
+
+/* Рабочий стол */
+.intro { max-width: 46rem; }
+.intro p { max-width: 40rem; margin-top: 20px; }
+.shot { width: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+#desktop > .shot { margin-top: 48px; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; margin-top: 28px; }
+.parts dt { color: var(--cream); font-weight: 500; }
+.parts dd { color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+.firefox { display: grid; grid-template-columns: 7fr 4fr; align-items: center; gap: clamp(28px, 5vw, 72px); margin-top: calc(var(--gap) / 1.6); }
+.firefox p { margin-top: 12px; }
+.firefox pre { margin-top: 16px; }
+
+/* musl и glibc */
+.libc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(16px, 3vw, 40px); margin-top: 48px; }
+.lane { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: start; }
+.lane p { color: var(--muted); }
+.lane code { margin-top: 24px; padding: 12px 0 12px 18px; border-left: 1px solid #5c6b7a; overflow-wrap: anywhere; }
+.lane strong { width: 100%; padding: 16px 18px; background: var(--active); border-radius: 4px 4px 0 0; font: 400 clamp(1.375rem, 1rem + 1.4vw, 2rem)/1.2 var(--display); }
+.kernel { grid-column: 1 / -1; padding: 14px 18px; background: var(--raised); border-top: 1px solid var(--line); border-radius: 0 0 4px 4px; color: var(--cream); }
+.check { display: grid; grid-template-columns: 4fr 7fr; align-items: start; gap: clamp(24px, 5vw, 72px); margin-top: 48px; }
+
+.check pre { user-select: auto; }
+
+/* Скачать: тушь на бумаге */
+.paper { --paper-line: #b9ad8d; margin-block: calc(var(--gap) / 2); background: var(--cream); color: #26303a; }
+.paper h2, .paper h3, .paper strong, .paper a:not(.button) { color: var(--ink); }
+.paper :focus-visible { outline-color: var(--ink); }
+.paper .wrap { padding-block: calc(var(--gap) / 6); }
+.paper .button { background: var(--ink); color: var(--cream); }
+.paper .button:hover { background: var(--active); }
+.paper pre { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.steps { margin-top: 40px; list-style: none; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 4.5rem 4fr 8fr; gap: 0 24px; padding-block: 32px; border-top: 1px solid var(--paper-line); counter-increment: step; }
+.steps li::before { content: counter(step); font: 400 3.25rem/.9 var(--display); color: var(--ink); }
+.steps h3 { font-size: 1.375rem; }
+.steps div > * + * { margin-top: 18px; }
+.steps div p { max-width: 40rem; }
+.steps div { min-width: 0; }
+.qemu { display: grid; grid-template-columns: 4.5rem 4fr 8fr; gap: 0 24px; padding-top: 32px; border-top: 1px solid var(--paper-line); }
+.qemu h3 { grid-column: 2; font-size: 1.375rem; }
+.qemu pre { min-width: 0; }
+
+/* Клавиши */
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 6vw, 88px); margin-top: 40px; }
+.keys div { display: grid; grid-template-columns: minmax(12rem, 5fr) 6fr; align-items: center; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--active); }
+kbd { display: inline-block; min-width: 2.4em; padding: 5px 10px; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; color: var(--cream); font-size: .9375rem; line-height: 1.4; text-align: center; }
+.arrow { font-family: system-ui, "Noto Sans", sans-serif; font-size: 1.0625rem; line-height: 1.24; }
+.note { max-width: 40rem; margin-top: 28px; color: var(--muted); }
+
+/* Ограничения и сборка */
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(24px, 5vw, 72px); }
+.split ul { list-style: none; }
+.split li { padding-block: 18px; border-bottom: 1px solid var(--active); }
+.split li:first-child { padding-top: 6px; }
+.split li:last-child { border-bottom: 0; }
+.split > div { min-width: 0; }
+.split pre { margin-block: 20px; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; padding-block: calc(var(--gap) / 2) 40px; color: var(--muted); font-size: .9375rem; }
+
+/* Меню сайта повторяет панель ZenOS */
+.panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--panel-h);
+  padding: 0 14px env(safe-area-inset-bottom);
+  background: #0f161d;
+  font-size: .9375rem;
+}
+.panel a { display: flex; align-items: center; height: 38px; padding-inline: 14px; border: 1px solid transparent; border-radius: 4px; color: var(--text); text-decoration: none; white-space: nowrap; }
+.panel a:hover { background: var(--raised); border-color: var(--line); }
+.panel :focus-visible { outline-offset: -2px; }
+.panel .brand { gap: 10px; margin-right: 10px; padding-inline: 8px; color: var(--cream); font-weight: 600; }
+.panel .get { margin-left: auto; background: var(--active); border-color: #51606f; color: var(--cream); }
+.panel .get:hover { background: #38485a; }
+
+@media (max-width: 860px) {
+  .firefox, .check, .split, .keys { grid-template-columns: 1fr; }
+  .steps li { grid-template-columns: 3rem 1fr; }
+  .steps li > div { grid-column: 2; margin-top: 12px; }
+  .qemu { grid-template-columns: 1fr; gap: 14px; }
+  .qemu h3 { grid-column: auto; }
+}
+
+@media (max-width: 760px) {
+  .panel .task[href="#limits"], .panel .task[href="#build"] { display: none; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding-block: 20px; }
+  .hero-in { --ring: min(88vw, 54svh); justify-items: center; min-height: 0; padding: 0; }
+  .enso { position: static; grid-area: 1 / 1; }
+  .hero h1 { grid-area: 1 / 1; align-self: center; margin-left: calc(var(--ring) * .06); font-size: calc(var(--ring) * .2); }
+  .hero-text { max-width: none; margin: 24px 0 0; font-size: 1.125rem; }
+  .actions { margin-top: 22px; }
+  pre { padding-inline: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .check pre { white-space: pre; }
+  .parts { grid-template-columns: 1fr 1fr; }
+  .libc { grid-template-columns: 1fr; gap: 28px; }
+  .lane strong { border-radius: 4px; }
+  .kernel { border: 0; border-radius: 4px; margin-top: -12px; }
+  .steps li { grid-template-columns: 1fr; }
+  .steps li::before { margin-bottom: 14px; font-size: 2.5rem; }
+  .steps li > div { grid-column: auto; }
+  .keys div { grid-template-columns: 1fr; gap: 8px; }
+  .panel .task[href="#glibc"] { display: none; }
+  .panel { gap: 2px; padding-inline: 10px; }
+  .panel a { padding-inline: 9px; }
+  .panel .brand { margin-right: 0; font-size: 0; }
+  .panel .get { padding-inline: 14px; }
+}
+
+@media (max-width: 359px) {
+  .panel .task[href="#keys"] { display: none; }
+}

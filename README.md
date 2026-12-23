@@ -9,6 +9,8 @@
 
 После загрузки рабочий стол занимает около 170 МБ памяти. Минимум — 1 ГБ, для браузера лучше 2 ГБ и больше.
 
+Сайт: https://ehekufa.github.io/ZenOS-linux/ (работает после включения GitHub Pages, см. [ниже](#сайт)).
+
 ## Скачать и запустить
 
 1. Откройте вкладку **Actions**, выберите последний успешный запуск **Build ISO** и скачайте артефакт `zenos-iso`. Для этого нужно войти в GitHub.
@@ -80,5 +82,13 @@ git tag v0.1.0 && git push origin v0.1.0
 | `initramfs/init` | ранняя загрузка: поиск носителя и overlay |
 | `src/`, `glibc/` | индикатор раскладки на C и проверка glibc на C++ |
 | `tests/boot_test.py` | загрузка ISO в QEMU и проверки |
+
+## Сайт
+
+Страница лежит в `docs/`: HTML и CSS, без JavaScript и без сборки. Чтобы опубликовать её, один раз включите GitHub Pages: **Settings → Pages → Deploy from a branch → `main`, папка `/docs`**. Дальше сайт обновляется сам после каждого изменения в `main`.
+
+Посмотреть на своём компьютере: `python3 -m http.server -d docs`, затем откройте http://localhost:8000.
+
+При смене версии ZenOS, Alpine или glibc обновите её и в `docs/index.html`.
 
 Лицензия — MPL 2.0. У пакетов Alpine и glibc свои лицензии.
