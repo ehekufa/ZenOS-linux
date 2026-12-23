@@ -115,7 +115,7 @@ in_root zenos-glibc-check
 echo "==> Ядро и initramfs"
 kernel=$(basename "$root"/lib/modules/*-lts)
 cp initramfs/init "$root/tmp/init"
-in_root mkinitfs -C zstd -i /tmp/init -o /tmp/initramfs \
+in_root mkinitfs -i /tmp/init -o /tmp/initramfs \
 	-F "base ata cdrom mmc nvme scsi squashfs usb virtio" "$kernel"
 mv "$root/tmp/initramfs" "$iso/boot/initramfs"
 rm "$root/tmp/init"
