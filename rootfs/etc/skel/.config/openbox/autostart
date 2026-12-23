@@ -1,5 +1,5 @@
 # Запускается вместе с графической сессией.
-xdg-user-dirs-update
+(cd /usr && xdg-user-dirs-update)
 
 pcmanfm --desktop &
 tint2 &
