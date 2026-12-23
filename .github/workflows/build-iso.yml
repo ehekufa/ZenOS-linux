@@ -8,15 +8,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: iso-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type == 'branch' }}
-
-defaults:
-  run:
-    shell: bash
 
 jobs:
   build:
@@ -40,7 +36,7 @@ jobs:
 
       - name: Build glibc
         if: steps.glibc.outputs.cache-hit != 'true'
-        run: mkdir -p out; ./build.sh glibc 2>&1 | tee out/log-glibc.txt
+        run: ./build.sh glibc
 
       - name: Save glibc to cache
         if: steps.glibc.outputs.cache-hit != 'true'
@@ -50,7 +46,7 @@ jobs:
           key: ${{ steps.key.outputs.key }}
 
       - name: Build ISO
-        run: mkdir -p out; ./build.sh iso 2>&1 | tee out/log-iso.txt
+        run: ./build.sh iso
 
       - name: Install QEMU
         run: |
@@ -59,26 +55,10 @@ jobs:
           sudo chmod 666 /dev/kvm
 
       - name: Boot test (BIOS, CD)
-        run: mkdir -p out; tests/boot_test.py out/zenos-*.iso --firmware bios 2>&1 | tee out/log-bios.txt
+        run: tests/boot_test.py out/zenos-*.iso --firmware bios
 
       - name: Boot test (UEFI, USB)
-        run: mkdir -p out; tests/boot_test.py out/zenos-*.iso --firmware uefi --media usb 2>&1 | tee out/log-uefi.txt
-
-      - name: DEBUG adhoc
-        run: python3 tests/debug.py 2>&1 | tee out/log-debug.txt
-
-      - name: DEBUG blobs
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for f in out/log-*.txt out/screenshots/*.png; do
-            [ -f "$f" ] || continue
-            tail -c 3000000 "$f" | base64 -w0 | jq -Rs '{encoding:"base64",content:.}' > /tmp/b.json
-            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/blobs" --input /tmp/b.json --jq .sha)
-            all="$all BLOB $f $sha%0A"
-          done
-          echo "::notice::$all"
+        run: tests/boot_test.py out/zenos-*.iso --firmware uefi --media usb
 
       - name: Upload screenshots
         if: ${{ !cancelled() }}

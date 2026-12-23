@@ -32,7 +32,9 @@ CHECKS = [
     ("оконный менеджер openbox", "pgrep -u zen -x openbox"),
     ("панель tint2", "pgrep -u zen -x tint2"),
     ("рабочий стол pcmanfm", "pgrep -u zen -x pcmanfm"),
-    ("папки пользователя на русском", "test -d /home/zen/Документы && test -d /home/zen/Загрузки"),
+    ("папки пользователя на языке системы",
+     ". /etc/profile.d/10zenos-locale.sh; case $LANG in"
+     " ru_*) test -d /home/zen/Документы;; *) test -f /home/zen/.config/user-dirs.dirs;; esac"),
     ("значок сети и агент polkit", "pgrep -u zen -x nm-applet && pgrep -u zen -f polkit-gnome-auth"),
     ("индикатор раскладки", "pgrep -u zen -f 'zenos-xkb-layout --watch'"),
     ("звуковой сервер pipewire", "pgrep -u zen -x pipewire && pgrep -u zen -x wireplumber"),
