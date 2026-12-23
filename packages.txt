@@ -72,7 +72,6 @@ jgmenu
 lightdm
 lightdm-gtk-greeter
 lightdm-gtk-greeter-lang
-mate-polkit
 network-manager-applet
 network-manager-applet-lang
 openbox
@@ -80,8 +79,11 @@ openbox-lang
 pcmanfm
 pcmanfm-lang
 libfm-lang
+polkit-gnome
+polkit-gnome-lang
 tint2
 xdg-user-dirs
+xdg-user-dirs-lang
 xdg-utils
 
 # Звук

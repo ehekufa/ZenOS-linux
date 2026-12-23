@@ -52,11 +52,14 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 ovmf
           sudo chmod 666 /dev/kvm
 
-      - name: Boot test (BIOS)
+      - name: Boot test (BIOS, CD)
         run: mkdir -p out; tests/boot_test.py out/zenos-*.iso --firmware bios 2>&1 | tee out/log-bios.txt
 
-      - name: Boot test (UEFI)
-        run: mkdir -p out; tests/boot_test.py out/zenos-*.iso --firmware uefi 2>&1 | tee out/log-uefi.txt
+      - name: Boot test (UEFI, USB)
+        run: mkdir -p out; tests/boot_test.py out/zenos-*.iso --firmware uefi --media usb 2>&1 | tee out/log-uefi.txt
+
+      - name: DEBUG adhoc
+        run: python3 tests/debug.py 2>&1 | tee out/log-debug.txt
 
       - name: DEBUG blobs
         if: always()

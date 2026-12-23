@@ -89,6 +89,15 @@ cat > "$root/etc/X11/xorg.conf.d/00-keyboard.conf" <<-EOF
 EOF
 ln -sf "/usr/share/zoneinfo/$ZENOS_TIMEZONE" "$root/etc/localtime"
 
+# В Alpine нет переводов Firefox, берём официальный языковой пакет той же версии.
+if [ -n "$ZENOS_FIREFOX_LANG" ]; then
+	firefox=$(sed -n 's/^firefox-esr-\([0-9.]*\)-r.*/\1/p' "$out/$name.packages.txt")
+	extensions=$root/usr/lib/firefox-esr/browser/extensions
+	mkdir -p "$extensions"
+	wget -q -O "$extensions/langpack-$ZENOS_FIREFOX_LANG@firefox.mozilla.org.xpi" \
+		"https://releases.mozilla.org/pub/firefox/releases/${firefox}esr/linux-x86_64/xpi/$ZENOS_FIREFOX_LANG.xpi"
+fi
+
 # Пользователь live-системы. root закрыт, права администратора дают через doas.
 in_root passwd -l root
 in_root adduser -D -g ZenOS -s /bin/bash zen

@@ -4,7 +4,7 @@
 Команды внутри системы выполняет qemu-guest-agent, поэтому проверяется именно
 тот ISO, который получит пользователь, без отладочных правок.
 
-    tests/boot_test.py out/zenos-0.1.0-x86_64.iso --firmware uefi --screenshots shots
+    tests/boot_test.py out/zenos-0.1.0-x86_64.iso --firmware uefi --media usb
 """
 
 import argparse
@@ -32,12 +32,18 @@ CHECKS = [
     ("оконный менеджер openbox", "pgrep -u zen -x openbox"),
     ("панель tint2", "pgrep -u zen -x tint2"),
     ("рабочий стол pcmanfm", "pgrep -u zen -x pcmanfm"),
+    ("значок сети и агент polkit", "pgrep -u zen -x nm-applet && pgrep -u zen -f polkit-gnome-auth"),
     ("индикатор раскладки", "pgrep -u zen -f 'zenos-xkb-layout --watch'"),
     ("звуковой сервер pipewire", "pgrep -u zen -x pipewire && pgrep -u zen -x wireplumber"),
     ("сеть подключена", "nmcli -t -f STATE general | grep -qx connected"),
     ("права администратора через doas", "su zen -c 'doas id -u' | grep -qx 0"),
     ("нет упавших служб", "test -z \"$(rc-status --crashed)\""),
 ]
+
+FIRMWARE_CHECKS = {
+    "bios": ("загрузка через BIOS", "! test -d /sys/firmware/efi"),
+    "uefi": ("загрузка через UEFI", "test -d /sys/firmware/efi"),
+}
 
 SESSION_ENV = "DISPLAY=:0 XAUTHORITY=/home/zen/.Xauthority LANG=ru_RU.UTF-8 HOME=/home/zen"
 
@@ -77,19 +83,26 @@ class JsonSocket:
 
 
 class Machine:
-    def __init__(self, iso, firmware, workdir):
+    def __init__(self, iso, firmware, media, workdir):
         self.workdir = Path(workdir)
         self.log = open(self.workdir / "qemu.log", "wb")
         command = [
             "qemu-system-x86_64", "-machine", "q35,accel=kvm:tcg", "-cpu", "max",
             "-smp", "2", "-m", "2048", "-display", "none", "-vga", "std",
-            "-cdrom", str(iso), "-nic", "user,model=virtio-net-pci",
+            "-nic", "user,model=virtio-net-pci",
             "-device", "intel-hda", "-device", "hda-duplex,audiodev=snd", "-audiodev", "none,id=snd",
             "-qmp", f"unix:{self.workdir}/qmp.sock,server=on,wait=off",
             "-chardev", f"socket,id=agent,path={self.workdir}/agent.sock,server=on,wait=off",
             "-device", "virtio-serial",
             "-device", "virtserialport,chardev=agent,name=org.qemu.guest_agent.0",
         ]
+        if media == "usb":
+            command += [
+                "-drive", f"if=none,id=stick,format=raw,readonly=on,file={iso}",
+                "-device", "qemu-xhci", "-device", "usb-storage,drive=stick",
+            ]
+        else:
+            command += ["-cdrom", str(iso)]
         if firmware == "uefi":
             nvram = self.workdir / "vars.fd"
             shutil.copy(OVMF_VARS, nvram)
@@ -160,10 +173,10 @@ def run_in_guest(agent, command, timeout=60):
     return -1, f"не завершилась за {timeout} с"
 
 
-def run_checks(agent, settle):
+def run_checks(agent, checks, settle):
     failed = 0
     deadline = time.monotonic() + settle
-    for name, command in CHECKS:
+    for name, command in checks:
         while True:
             code, output = run_in_guest(agent, command)
             if code == 0 or time.monotonic() > deadline:
@@ -180,6 +193,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("iso", type=Path)
     parser.add_argument("--firmware", choices=["bios", "uefi"], default="bios")
+    parser.add_argument("--media", choices=["cdrom", "usb"], default="cdrom", help="как подключить ISO к машине")
     parser.add_argument("--screenshots", type=Path, default=Path("out/screenshots"))
     parser.add_argument("--boot-timeout", type=int, default=300)
     parser.add_argument("--settle", type=int, default=60)
@@ -190,7 +204,7 @@ def main():
         return args.screenshots / f"{args.firmware}-{stage}.png"
 
     with tempfile.TemporaryDirectory() as workdir:
-        machine = Machine(args.iso, args.firmware, workdir)
+        machine = Machine(args.iso, args.firmware, args.media, workdir)
         try:
             started = time.monotonic()
             try:
@@ -199,9 +213,9 @@ def main():
                 if machine.process.poll() is None:
                     machine.screenshot(shot("failure"))
                 raise
-            print(f"Загрузка ({args.firmware}): {time.monotonic() - started:.0f} с", flush=True)
+            print(f"Загрузка ({args.firmware}, {args.media}): {time.monotonic() - started:.0f} с", flush=True)
 
-            failed = run_checks(agent, args.settle)
+            failed = run_checks(agent, [FIRMWARE_CHECKS[args.firmware], *CHECKS], args.settle)
             time.sleep(5)
             machine.screenshot(shot("desktop"))
 
