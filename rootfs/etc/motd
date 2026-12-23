@@ -1,0 +1,3 @@
+ZenOS: Alpine Linux + glibc.
+Права администратора: doas <команда>. Проверка glibc: zenos-glibc-check.
+

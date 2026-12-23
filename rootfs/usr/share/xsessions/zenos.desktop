@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ZenOS
+Comment=Openbox, tint2, PCManFM
+Exec=dbus-run-session -- openbox-session
+TryExec=openbox-session
+DesktopNames=ZenOS

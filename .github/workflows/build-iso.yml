@@ -1,0 +1,96 @@
+name: Build ISO
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compute glibc cache key
+        id: key
+        run: |
+          hash=$({ grep '^GLIBC_' build.conf; cat scripts/build-glibc.sh glibc/*; } | sha256sum | cut -c1-16)
+          echo "key=glibc-$hash" >> "$GITHUB_OUTPUT"
+
+      - name: Restore glibc from cache
+        id: glibc
+        uses: actions/cache/restore@v6
+        with:
+          path: out/glibc-*.tar.gz
+          key: ${{ steps.key.outputs.key }}
+
+      - name: Build glibc
+        if: steps.glibc.outputs.cache-hit != 'true'
+        run: ./build.sh glibc
+
+      - name: Save glibc to cache
+        if: steps.glibc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: out/glibc-*.tar.gz
+          key: ${{ steps.key.outputs.key }}
+
+      - name: Build ISO
+        run: ./build.sh iso
+
+      - name: Install QEMU
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 ovmf
+          sudo chmod 666 /dev/kvm
+
+      - name: Boot test (BIOS, CD)
+        run: tests/boot_test.py out/zenos-*.iso --firmware bios
+
+      - name: Boot test (UEFI, USB)
+        run: tests/boot_test.py out/zenos-*.iso --firmware uefi --media usb
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: out/screenshots
+          if-no-files-found: ignore
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v7
+        with:
+          name: zenos-iso
+          path: out/zenos-*
+          compression-level: 0
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: zenos-iso
+          path: out
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --verify-tag --title "ZenOS $TAG" --generate-notes out/*
