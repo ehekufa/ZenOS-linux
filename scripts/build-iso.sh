@@ -78,6 +78,8 @@ EOF
 cat > "$root/etc/profile.d/10zenos-locale.sh" <<-EOF
 	export LANG=$ZENOS_LANG
 EOF
+# Службы не читают /etc/profile, поэтому экрану входа язык задаётся отдельно.
+echo "export LANG=$ZENOS_LANG" > "$root/etc/conf.d/lightdm"
 mkdir -p "$root/etc/X11/xorg.conf.d"
 cat > "$root/etc/X11/xorg.conf.d/00-keyboard.conf" <<-EOF
 	Section "InputClass"
@@ -120,6 +122,7 @@ rc_enable shutdown killprocs mount-ro savecache
 
 echo "==> Проверка glibc"
 in_root zenos-glibc-check
+in_root /usr/glibc-compat/bin/ldd /usr/glibc-compat/bin/zenos-glibc-check
 
 echo "==> Ядро и initramfs"
 kernel=$(basename "$root"/lib/modules/*-lts)

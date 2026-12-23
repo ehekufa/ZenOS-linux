@@ -25,12 +25,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Compute glibc cache key
+        id: key
+        run: |
+          hash=$({ grep '^GLIBC_' build.conf; cat scripts/build-glibc.sh glibc/*; } | sha256sum | cut -c1-16)
+          echo "key=glibc-$hash" >> "$GITHUB_OUTPUT"
+
       - name: Restore glibc from cache
         id: glibc
         uses: actions/cache/restore@v6
         with:
           path: out/glibc-*.tar.gz
-          key: glibc-${{ hashFiles('build.conf', 'scripts/build-glibc.sh', 'glibc/**') }}
+          key: ${{ steps.key.outputs.key }}
 
       - name: Build glibc
         if: steps.glibc.outputs.cache-hit != 'true'
@@ -41,7 +47,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: out/glibc-*.tar.gz
-          key: ${{ steps.glibc.outputs.cache-primary-key }}
+          key: ${{ steps.key.outputs.key }}
 
       - name: Build ISO
         run: mkdir -p out; ./build.sh iso 2>&1 | tee out/log-iso.txt
@@ -70,8 +76,9 @@ jobs:
             [ -f "$f" ] || continue
             tail -c 3000000 "$f" | base64 -w0 | jq -Rs '{encoding:"base64",content:.}' > /tmp/b.json
             sha=$(gh api "repos/$GITHUB_REPOSITORY/git/blobs" --input /tmp/b.json --jq .sha)
-            echo "::notice::BLOB $f $sha"
+            all="$all BLOB $f $sha%0A"
           done
+          echo "::notice::$all"
 
       - name: Upload screenshots
         if: ${{ !cancelled() }}

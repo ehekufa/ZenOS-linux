@@ -64,6 +64,9 @@ find bin lib sbin -type f -exec sh -c '
 		esac
 	done' sh {} +
 
+# ldd ищет загрузчик в lib64, а он из-за slibdir выше лежит в lib.
+sed -i "s|^RTLDLIST=.*|RTLDLIST=$prefix/lib/ld-linux-x86-64.so.2|" bin/ldd
+
 # Загрузчик лежит по пути, который прописан во всех программах для glibc.
 mkdir -p "$stage/lib64" "$stage$prefix/etc" "$stage$prefix/share"
 ln -s "$prefix/lib/ld-linux-x86-64.so.2" "$stage/lib64/ld-linux-x86-64.so.2"

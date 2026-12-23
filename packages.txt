@@ -12,7 +12,7 @@ pciutils
 tzdata
 usbutils
 
-# Ядро Linux, микрокод и прошивки (видео, Wi-Fi, Bluetooth, Ethernet, звук)
+# Ядро Linux, микрокод и прошивки (видео, Wi-Fi, Ethernet, звук)
 linux-lts
 amd-ucode
 intel-ucode
@@ -30,7 +30,6 @@ linux-firmware-intel
 linux-firmware-mediatek
 linux-firmware-nvidia
 linux-firmware-radeon
-linux-firmware-rtl_bt
 linux-firmware-rtl_nic
 linux-firmware-rtlwifi
 linux-firmware-rtw88
