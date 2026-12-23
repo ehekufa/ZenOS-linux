@@ -1,0 +1,73 @@
+#!/bin/sh
+# init live-системы ZenOS: находит носитель, монтирует сжатый корень
+# (squashfs) только для чтения и накрывает его слоем в оперативной памяти.
+
+export PATH=/usr/bin:/usr/sbin:/bin:/sbin
+/bin/busybox mkdir -p /usr/bin /usr/sbin /proc /sys /dev /run /newroot
+/bin/busybox --install -s
+
+mount -t proc -o nosuid,nodev,noexec proc /proc
+mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+mount -t devtmpfs -o nosuid,mode=0755 devtmpfs /dev
+mount -t tmpfs -o nosuid,nodev,mode=0755 tmpfs /run
+
+live=/run/live
+image=zenos/rootfs.squashfs
+
+rescue() {
+	echo
+	echo "ZenOS: $1"
+	echo "Emergency shell. Type 'reboot -f' to restart."
+	while :; do
+		setsid cttyhack sh || sh
+	done
+}
+
+# Загружает драйверы для всех устройств, которые ядро уже видит.
+load_drivers() {
+	find /sys/devices -name modalias -type f -print0 2>/dev/null |
+		xargs -0 sort -u | xargs modprobe -b -a 2>/dev/null
+}
+
+# Монтирует первый носитель, на котором есть образ системы.
+find_medium() {
+	for sys in /sys/class/block/*; do
+		dev=${sys##*/}
+		case $dev in
+			loop*|ram*|zram*) continue ;;
+		esac
+		for fs in iso9660 vfat; do
+			mount -t "$fs" -o ro "/dev/$dev" "$live/medium" 2>/dev/null || continue
+			[ -f "$live/medium/$image" ] && return 0
+			umount "$live/medium"
+		done
+	done
+	return 1
+}
+
+mkdir -p "$live/medium" "$live/lower" "$live/overlay"
+modprobe -a loop squashfs overlay isofs vfat nls_cp437 nls_iso8859-1 nls_utf8 2>/dev/null
+
+echo "ZenOS: searching for boot medium..."
+# USB-накопители и приводы появляются не сразу, поэтому ждём до 30 секунд.
+tries=0
+load_drivers
+until find_medium; do
+	tries=$((tries + 1))
+	[ "$tries" -ge 30 ] && rescue "boot medium with /$image not found"
+	sleep 1
+	load_drivers
+done
+
+mount -t squashfs -o ro,loop "$live/medium/$image" "$live/lower" ||
+	rescue "cannot mount $image"
+mount -t tmpfs -o mode=0755,size=75% tmpfs "$live/overlay" ||
+	rescue "cannot create the in-memory layer"
+mkdir "$live/overlay/upper" "$live/overlay/work"
+mount -t overlay -o "lowerdir=$live/lower,upperdir=$live/overlay/upper,workdir=$live/overlay/work" \
+	overlay /newroot || rescue "cannot mount the root filesystem"
+
+for dir in proc sys dev run; do
+	mount -o move "/$dir" "/newroot/$dir"
+done
+exec switch_root /newroot /sbin/init

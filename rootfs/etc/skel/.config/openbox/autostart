@@ -1,0 +1,18 @@
+# Запускается вместе с графической сессией.
+xdg-user-dirs-update
+
+pcmanfm --desktop &
+tint2 &
+
+# Звук
+pipewire &
+wireplumber &
+pipewire-pulse &
+
+/usr/libexec/polkit-mate-authentication-agent-1 &
+nm-applet &
+
+# Общий буфер обмена и размер экрана в виртуальной машине SPICE
+if [ -e /dev/virtio-ports/com.redhat.spice.0 ]; then
+	spice-vdagent &
+fi

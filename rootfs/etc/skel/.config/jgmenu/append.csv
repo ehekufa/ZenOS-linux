@@ -1,0 +1,4 @@
+^sep()
+Выйти из сеанса,openbox --exit,system-log-out
+Перезагрузить,loginctl reboot,system-reboot
+Выключить,loginctl poweroff,system-shutdown

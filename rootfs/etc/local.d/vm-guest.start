@@ -1,0 +1,9 @@
+#!/bin/sh
+# Гостевые агенты нужны только в виртуальной машине, где гипервизор создал для
+# них virtio-порты. На обычном компьютере службы не запускаются.
+if [ -e /dev/virtio-ports/org.qemu.guest_agent.0 ]; then
+	rc-service qemu-guest-agent start
+fi
+if [ -e /dev/virtio-ports/com.redhat.spice.0 ]; then
+	rc-service spice-vdagentd start
+fi

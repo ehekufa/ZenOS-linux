@@ -1,0 +1,135 @@
+# Панель ZenOS
+
+# Фон 1: панель
+rounded = 0
+border_width = 0
+background_color = #10171e 92
+border_color = #000000 0
+
+# Фон 2: обычная задача
+rounded = 4
+border_width = 0
+background_color = #1b242d 60
+border_color = #000000 0
+background_color_hover = #2c3947 100
+border_color_hover = #000000 0
+
+# Фон 3: активная задача
+rounded = 4
+border_width = 1
+border_sides = B
+background_color = #2c3947 100
+border_color = #d9a441 100
+
+# Фон 4: задача, требующая внимания
+rounded = 4
+border_width = 0
+background_color = #8a5a14 100
+border_color = #000000 0
+
+# Фон 5: подсказка
+rounded = 3
+border_width = 1
+background_color = #1b242d 100
+border_color = #3a4754 100
+
+# Меню, ярлыки, окна, лоток, раскладка, батарея, часы
+panel_items = PLTSEBC
+panel_size = 100% 36
+panel_margin = 0 0
+panel_padding = 6 2 8
+panel_background_id = 1
+panel_position = bottom center horizontal
+panel_layer = normal
+panel_monitor = all
+panel_window_name = tint2
+strut_policy = follow_size
+wm_menu = 1
+mouse_effects = 1
+font_shadow = 0
+
+button = new
+button_icon = /usr/share/icons/hicolor/scalable/apps/zenos.svg
+button_text = ZenOS
+button_font = Noto Sans Bold 10
+button_font_color = #e8dfc8 100
+button_max_icon_size = 22
+button_padding = 6 2 6
+button_background_id = 0
+button_tooltip = Все программы (Super+Пробел)
+button_lclick_command = jgmenu_run
+
+launcher_padding = 4 2 6
+launcher_background_id = 0
+launcher_icon_size = 24
+launcher_icon_theme = Papirus-Dark
+launcher_icon_theme_override = 1
+launcher_tooltip = 1
+launcher_item_app = pcmanfm.desktop
+launcher_item_app = org.mozilla.firefox-esr.desktop
+launcher_item_app = lxterminal.desktop
+launcher_item_app = org.xfce.mousepad.desktop
+
+taskbar_mode = single_desktop
+taskbar_padding = 4 2 4
+taskbar_background_id = 0
+taskbar_name = 0
+task_align = left
+task_text = 1
+task_icon = 1
+task_centered = 0
+task_maximum_size = 200 32
+task_padding = 8 2 6
+task_font = Noto Sans 9
+task_font_color = #cfd6dd 100
+task_active_font_color = #e8dfc8 100
+task_background_id = 2
+task_active_background_id = 3
+task_urgent_background_id = 4
+task_iconified_background_id = 2
+task_tooltip = 1
+mouse_left = toggle_iconify
+mouse_middle = close
+mouse_right = none
+
+systray_padding = 4 2 6
+systray_background_id = 0
+systray_icon_size = 20
+systray_monitor = 1
+
+execp = new
+execp_command = zenos-xkb-layout --watch
+execp_continuous = 1
+execp_interval = 0
+execp_has_icon = 0
+execp_font = Noto Sans Bold 9
+execp_font_color = #e8dfc8 100
+execp_padding = 6 2
+execp_background_id = 0
+execp_centered = 1
+execp_tooltip = Раскладка клавиатуры (Alt+Shift)
+execp_lclick_command = zenos-xkb-layout --next
+
+battery_tooltip = 1
+battery_low_status = 10
+battery_hide = 101
+bat1_font = Noto Sans 9
+bat2_font = Noto Sans 8
+battery_font_color = #cfd6dd 100
+battery_padding = 4 0
+battery_background_id = 0
+
+time1_format = %H:%M
+time2_format = %d.%m.%Y
+time1_font = Noto Sans Bold 10
+time2_font = Noto Sans 8
+clock_font_color = #e8dfc8 100
+clock_padding = 4 0
+clock_background_id = 0
+
+tooltip_show_timeout = 0.5
+tooltip_hide_timeout = 0.1
+tooltip_padding = 6 4
+tooltip_background_id = 5
+tooltip_font = Noto Sans 9
+tooltip_font_color = #cfd6dd 100

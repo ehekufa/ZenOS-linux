@@ -1,0 +1,113 @@
+# Пакеты Alpine, из которых состоит система. Пустые строки и # игнорируются.
+
+# База
+alpine-base
+bash
+doas
+e2fsprogs
+exfatprogs
+less
+ntfs-3g
+pciutils
+tzdata
+usbutils
+
+# Ядро Linux, микрокод и прошивки (видео, Wi-Fi, Bluetooth, Ethernet, звук)
+linux-lts
+amd-ucode
+intel-ucode
+kmod
+mkinitfs
+linux-firmware-amdgpu
+linux-firmware-ath10k
+linux-firmware-ath11k
+linux-firmware-ath12k
+linux-firmware-ath9k_htc
+linux-firmware-bnx2
+linux-firmware-brcm
+linux-firmware-i915
+linux-firmware-intel
+linux-firmware-mediatek
+linux-firmware-nvidia
+linux-firmware-radeon
+linux-firmware-rtl_bt
+linux-firmware-rtl_nic
+linux-firmware-rtlwifi
+linux-firmware-rtw88
+linux-firmware-rtw89
+linux-firmware-xe
+sof-firmware
+wireless-regdb
+
+# Службы
+dbus
+elogind
+eudev
+networkmanager
+networkmanager-cli
+networkmanager-wifi
+polkit-elogind
+udisks2
+wpa_supplicant
+
+# Гостевые агенты: запускаются только внутри виртуальной машины
+qemu-guest-agent
+spice-vdagent
+
+# X11
+mesa-dri-gallium
+mesa-egl
+mesa-gl
+setxkbmap
+xf86-input-libinput
+xf86-video-fbdev
+xf86-video-vesa
+xinit
+xorg-server
+xprop
+xrandr
+
+# Графическая оболочка: Openbox + tint2 + PCManFM
+jgmenu
+lightdm
+lightdm-gtk-greeter
+lightdm-gtk-greeter-lang
+mate-polkit
+network-manager-applet
+network-manager-applet-lang
+openbox
+openbox-lang
+pcmanfm
+pcmanfm-lang
+libfm-lang
+tint2
+xdg-user-dirs
+xdg-utils
+
+# Звук
+pavucontrol
+pavucontrol-lang
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+
+# Приложения
+brightnessctl
+firefox-esr
+htop
+lxterminal
+lxterminal-lang
+mousepad
+mousepad-lang
+scrot
+
+# Оформление
+adwaita-icon-theme
+font-dejavu
+font-noto
+font-noto-emoji
+gtk+3.0-lang
+gvfs
+gvfs-lang
+papirus-icon-theme
